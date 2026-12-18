@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCS internship gallery</title>
+<meta name="claude:search" content="A 3D picture gallery room to stand inside. Visitors drag to look around four blue walls hung with framed intern photos, zoom in, search for an intern, and select a frame to open that intern's blog. Also called a virtual museum or virtual exhibit.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--blue:#1d3f9c;--ink:#10193a;--red:#c4161c;--soft:#4b5572;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--blue);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:6px;padding:0 16px;background:#fff;font-weight:600;cursor:pointer}
+button:hover{background:#e8ecf8}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.go{background:var(--red);color:#fff}button.go:hover{background:#a30f15}
+#room{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#room.over{cursor:pointer}#room.drag{cursor:grabbing}
+[hidden]{display:none!important}
+.hud{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:8px;pointer-events:none}
+.hud>*{pointer-events:auto}
+#top{top:max(16px,env(safe-area-inset-top));justify-content:flex-end}
+#bot{bottom:max(16px,env(safe-area-inset-bottom));align-items:flex-end;justify-content:center}
+#cap{background:#fff;border-radius:6px;padding:10px 18px;text-align:center;max-width:min(420px,calc(100% - 104px));pointer-events:none}
+#cap b{display:block;font-size:18px;line-height:1.25}#cap span{font-size:14px;color:var(--soft)}
+#zoom{position:absolute;right:0;bottom:0;display:grid;gap:8px}#zoom button{width:44px;padding:0;font-size:22px}
+#intro{position:fixed;inset:auto 0 0;background:#fff;padding:clamp(20px,4vw,36px) max(5vw,20px) max(clamp(20px,4vw,36px),env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+#intro img{height:72px;width:auto}#intro div{flex:1 1 300px}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}
+#intro p{margin:8px 0 0;color:var(--soft);max-width:52ch}
+#intro button{min-height:52px;padding:0 26px;font-size:17px}
+#veil{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}#veil.on{opacity:1}
+dialog{border:0;border-radius:10px;padding:0;width:min(460px,calc(100% - 32px));max-height:80%;color:var(--ink)}
+dialog::backdrop{background:#0b1330a6}
+#find header{position:sticky;top:0;background:#fff;padding:16px;display:flex;gap:8px}
+#q{flex:1;height:44px;border:1.5px solid #8790ab;border-radius:6px;padding:0 12px;background:#fff}
+#list{padding:0 16px 16px}#list h2{font-size:15px;margin:14px 0 2px;color:var(--blue)}
+.row{display:flex;align-items:center;border-top:1px solid #dde1ec}.row button{flex:1;text-align:left;padding:0 4px;font-weight:400}
+.row a{padding:10px 8px;color:var(--red);font-weight:600}
+#demo{padding:22px}#demo p{margin:8px 0 18px}#demo b{font-size:20px}
+body.flat{overflow:auto}body.flat #find{position:static;margin:24px auto;max-height:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="room" tabindex="0" aria-label="3D gallery room. Arrow keys look around, plus and minus zoom, Enter opens the frame in view. Use Find an intern for a plain list."></canvas>
+<div class="hud" id="top" hidden><button id="findBtn">Find an intern</button></div>
+<div class="hud" id="bot" hidden><div id="cap"><b></b><span></span></div>
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+<section id="intro"><img src="images/logo.png" alt="The Lewis College and College of Computer Studies seals"><div><h1></h1><p></p></div><button class="go" id="enter">Enter the gallery</button></section>
+<dialog id="find" aria-label="Find an intern"><header><input id="q" type="search" placeholder="Search name or venue" aria-label="Search name or venue"><button id="x">Close</button></header><div id="list"></div></dialog>
+<dialog id="demo"><b></b><p>This is a sample frame. With a real link added, the intern's blog opens here.</p><button class="go" id="back">Step back</button></dialog>
+<div id="veil"></div>
+<script src="lib/three.min.js"></script><script src="interns.js"></script><script src="gallery.js"></script>
+</body></html>
